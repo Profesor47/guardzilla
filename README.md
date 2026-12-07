@@ -1,6 +1,46 @@
-# GUARDZILLA - AI-Powered Security System
+<h1 align="center">GUARDZILLA</h1>
 
-A sophisticated AI-powered security system with real-time face detection, recognition, and automatic motor-driven camera tracking. Designed for Raspberry Pi with professional React dashboard.
+<p align="center">
+  <b>Face-recognition security camera with automatic pan-tilt tracking, a FastAPI backend and a Next.js control dashboard</b>
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white">
+  <img alt="YOLOv8" src="https://img.shields.io/badge/YOLOv8-face%20detection-111F68">
+  <img alt="ArcFace" src="https://img.shields.io/badge/ArcFace-recognition-6250d6">
+  <img alt="ByteTrack" src="https://img.shields.io/badge/ByteTrack-tracking-4b5563">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi%204-L298N-A22846?logo=raspberrypi&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#architecture">Architecture</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#api-endpoints">API</a> ·
+  <a href="#hardware-requirements">Hardware</a> ·
+  <a href="#usage-guide">Usage</a>
+</p>
+
+---
+
+GUARDZILLA watches a camera feed, detects faces with YOLOv8, compares each face with enrolled ArcFace embeddings and raises an alert when a face is unknown. An L298N-driven pan-tilt mount then follows the intruder so that the face stays in the centre of the frame. Every function, from face enrollment to manual motor control, is available from a web dashboard.
+
+```mermaid
+flowchart LR
+    CAM[Camera] --> CAP[video_capture]
+    CAP --> DET[face_detection<br/>YOLOv8n-face]
+    DET --> REC[face_recognition<br/>ArcFace embeddings]
+    REC -->|unknown face| TRK[intruder_tracking<br/>ByteTrack]
+    REC -->|unknown face| ALR[alert_service<br/>buzzer + e-mail]
+    TRK --> MOT[motor_control<br/>L298N pan-tilt]
+    CAP --> STR[stream_service<br/>MJPEG]
+    REC --> DB[(SQLite<br/>faces + events)]
+    STR --> UI[Next.js dashboard]
+    DB --> UI
+    UI -->|REST| MOT
+```
 
 ## ✨ Features
 
